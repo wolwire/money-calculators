@@ -37,6 +37,7 @@ ${SITE ? `<link rel="canonical" href="${url}"><meta property="og:url" content="$
   h = h.replace(/<meta name="claude:search"[^>]*>\n/, '');
   h = put(h, '<a href="#home">', `<a href="${root}">`);
   h = put(h, '<script src="calcs.js"></script>', `<script>self.PAGE=${JSON.stringify({ id: p.id, slug: p.slug, cur: p.cur, force: p.force, preset: p.preset, root, links })}</script>\n<script src="${root}calcs.js"></script>`);
+  if (process.env.LEARN) h = put(h, '>Money calculators</a><label', `>Money calculators</a><a href="${root}learn/" style="margin-left:auto">Money guide</a><label`);
   const a = q => `<a href="${root}${q.slug}/">`;
   if (p.id) {
     h = put(h, 'id="hero" class="hero"', 'id="hero" class="hero" hidden'); h = put(h, 'id="home" class="w"', 'id="home" class="w" hidden');
@@ -60,6 +61,9 @@ fs.copyFileSync(path.join(__dirname, 'calcs.js'), path.join(OUT, 'calcs.js'));
 w('icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0b1f4b"/><circle cx="16" cy="16" r="9" fill="#e0115f"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#fff" stroke-width="2"/></svg>');
 w('.nojekyll', '');
 w('robots.txt', 'User-agent: *\nAllow: /\n' + (SITE ? `Sitemap: ${SITE}/sitemap.xml\n` : ''));
-if (SITE) w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map(p => p.slug + '/')].map(s => `<url><loc>${SITE}/${s}</loc></url>`).join('\n')}\n</urlset>\n`);
+// LEARN=1 also adds the money guide
+const G = process.env.LEARN ? require('./learn.js') : null;
+if (G) for (const [f, t] of G.site(SITE)) w(f, t);
+if (SITE) w('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', ...pages.map(p => p.slug + '/'), ...(G ? G.urls : [])].map(s => `<url><loc>${SITE}/${s}</loc></url>`).join('\n')}\n</urlset>\n`);
 if (fs.existsSync(path.join(__dirname, 'share.png'))) fs.copyFileSync(path.join(__dirname, 'share.png'), path.join(OUT, 'share.png'));
 console.log(pages.length + 1, 'pages in', OUT, SITE || '(no SITE set: no sitemap yet)');
