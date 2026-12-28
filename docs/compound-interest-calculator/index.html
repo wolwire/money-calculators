@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compound Interest Calculator: Watch Money Grow</title>
+<meta name="description" content="See how your money grows with yearly, monthly or daily compounding. Table and chart included.">
+<meta property="og:type" content="website"><meta property="og:title" content="Compound Interest Calculator: Watch Money Grow"><meta property="og:description" content="See how your money grows with yearly, monthly or daily compounding. Table and chart included."><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mayankagrawal.in/money-calculators/compound-interest-calculator/"><meta property="og:url" content="https://mayankagrawal.in/money-calculators/compound-interest-calculator/"><meta property="og:image" content="https://mayankagrawal.in/money-calculators/share.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound interest calculator","description":"See how your money grows with yearly, monthly or daily compounding. Table and chart included.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mayankagrawal.in/money-calculators/compound-interest-calculator/"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#eef2ff);--dim:light-dark(#4a5878,#a9b5d6);--line:light-dark(#cfd6e6,#2a3963);--band:light-dark(#0b1f4b,#0f2657);--hot:light-dark(#d00f56,#ff6b9d);--c1:light-dark(#0b1f4b,#8fabff);--c3:light-dark(#7d93c9,#4c66ad);--c4:light-dark(#f0a9c4,#8d3459);--in:light-dark(#fff,#0f1b3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big b{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:22px}
+p{margin:0;max-width:62ch}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+header{background:var(--band);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+nav a{color:#fff;font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+nav label{display:flex;gap:8px;align-items:center;font-size:14px}
+nav select{background:#1b3369;color:#fff;border-color:#5b72ad;width:auto}
+input,select,button{font:inherit;font-size:16px;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--dim);background:var(--in);padding:8px 12px;width:100%}
+button{width:auto;cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+header :focus-visible{outline-color:#ff8db4}
+[hidden]{display:none!important}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:end;padding-top:28px}
+.hero>div{padding-bottom:44px;display:grid;gap:22px}
+.hero input{background:#fff;color:#0b1f4b;border:0;min-height:52px}
+.pop{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:-12px}.pop a{color:#fff;min-height:44px;display:flex;align-items:center}
+.hero svg{display:block;width:100%}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;padding-block:44px 64px}
+.groups a{display:block;color:inherit;text-decoration:none;border-top:1px solid var(--line);padding:11px 0}
+.groups h2{margin-bottom:12px}
+.groups a b{display:block;font-weight:600}.groups a span{color:var(--dim)}
+.groups a:hover b,.more a:hover{color:var(--hot);text-decoration:underline}
+.top{padding-block:20px 36px;display:grid;gap:12px}.top p{color:#d5def7;font-size:17px}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;padding-block:36px}
+form{display:grid;gap:16px;align-content:start}
+form label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.box{display:flex;align-items:center;border:1px solid var(--dim);border-radius:6px;background:var(--in)}
+.box:focus-within{outline:3px solid var(--hot);outline-offset:1px}
+.box input{border:0;background:none;outline:0}.box i{font-style:normal;font-weight:400;color:var(--dim);padding-left:12px}.box i:last-child{padding:0 12px 0 0}
+.err{color:var(--hot);font-weight:600;font-size:14px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.dim{color:var(--dim);font-size:14px}
+#out{display:grid;gap:24px;align-content:start}
+.big span{display:block;font-weight:600;font-size:17px}.big b{display:block;color:var(--hot);font-size:clamp(38px,6.4vw,68px);overflow-wrap:anywhere}
+.bar{display:flex;height:40px;border-radius:4px;overflow:hidden;gap:2px}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px}
+.hb{display:grid;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:center;margin-top:8px;font-size:14px}.hb i{display:block;height:30px;border-radius:4px;min-width:2px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:10px 0}dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.yrs{padding-bottom:48px}.cols{display:flex;align-items:flex-end;gap:clamp(1px,.5vw,6px);height:220px;border-bottom:1px solid var(--dim);margin-top:16px}
+.cols>div{flex:1;height:100%;display:flex;flex-direction:column-reverse;gap:1px}.cols>.side{flex-direction:row;align-items:flex-end}.cols .side i{flex:1}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--dim);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 0 8px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.scroll{overflow-x:auto}
+.learn{border-top:1px solid var(--line);padding-block:32px 40px;display:grid;gap:14px}.learn h2:not(:first-child){margin-top:18px}.learn h3{margin:0;font-size:17px}.learn table{margin-top:0;max-width:720px}
+.more{border-top:1px solid var(--line);padding-block:24px 48px}.more div{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:8px}.more a{color:inherit;min-height:44px;display:flex;align-items:center}
+footer{background:var(--band);color:#d5def7;padding-block:22px;font-size:14px}
+@media(max-width:640px){.hero,.calc,.groups{grid-template-columns:minmax(0,1fr)}.hero{gap:0}.hero>div{padding-bottom:20px}table{font-size:13px}}
+</style></head><body>
+<header><div class="w">
+<nav><a href="../">Money calculators</a><label for="cur">Money <select id="cur"><option value="INR">₹ India</option><option value="USD">$ US</option><option value="EUR">€ Euro</option><option value="GBP">£ UK</option></select></label></nav>
+<div id="hero" class="hero" hidden><div><p>What do you want to work out?</p><input id="q" type="search" placeholder="Try loan, tax or save" aria-label="Find a calculator"><div id="pop" class="pop"></div></div><svg id="pic" viewBox="0 0 560 270" role="img" aria-label="Coin stacks growing taller, the last one with a leaf"></svg></div>
+<div id="top" class="top"><h1 id="ask" tabindex="-1">Compound interest calculator</h1><p id="how">Your money has babies. Then the babies have babies.</p></div>
+</div></header>
+<main>
+<div id="home" class="w" hidden><div id="groups" class="groups"></div><p id="none" class="dim" hidden style="padding-bottom:60px">No calculator found. Try a shorter word.</p></div>
+<div id="page" class="w">
+<div class="calc"><form id="form" autocomplete="off"></form><div id="out" aria-live="polite"></div></div>
+<section id="yrs" class="yrs"></section>
+<section class="learn"><h2>Example</h2><p>Money you start with: $10,000. Growth a year: 7%. Years: 20 years. Interest is added: Every month.</p><p><b>You will have: $40,387.</b></p><h2>Quick answers</h2><p class="dim">Everything else as in the example.</p><table><thead><tr><th>Years</th><th>You will have</th></tr></thead><tbody><tr><td>5 years</td><td>$14,176</td></tr><tr><td>10 years</td><td>$20,097</td></tr><tr><td>20 years</td><td>$40,387</td></tr><tr><td>30 years</td><td>$81,165</td></tr><tr><td>40 years</td><td>$163,114</td></tr></tbody></table><h2>The sum</h2><p>A = P × (1 + r ÷ n)^(n × t)</p><h2>Questions</h2><div><h3>What is compound interest?</h3><p>Interest on your money, and on the interest it already made.</p></div><div><h3>Does daily beat monthly?</h3><p>Only a tiny bit. Time and rate matter much more.</p></div></section><div class="more"><h2>More like this</h2><div id="more"><a href="../sip-calculator/">SIP calculator</a><a href="../step-up-sip-calculator/">Step-up SIP calculator</a><a href="../swp-calculator/">SWP calculator</a><a href="../ppf-calculator/">PPF calculator</a><a href="../fd-calculator/">FD calculator</a><a href="../cagr-calculator/">CAGR and ROI calculator</a><a href="../inflation-calculator/">Inflation calculator</a></div></div>
+</div></main>
+<footer><div class="w">Good guesses, not money advice. Your numbers stay in this browser.</div></footer>
+<script>self.PAGE={"id":"compound-interest","slug":"compound-interest-calculator","cur":"USD","root":"../","links":{"sip":{"*":"sip-calculator"},"swp":{"*":"swp-calculator"},"ppf":{"*":"ppf-calculator"},"fixed-deposit":{"*":"fd-calculator"},"loan":{"*":"emi-calculator"},"mortgage":{"*":"mortgage-calculator"},"affordability":{"*":"mortgage-affordability-calculator"},"refinance":{"*":"mortgage-refinance-calculator"},"debt-payoff":{"*":"credit-card-payoff-calculator"},"rent-vs-buy":{"*":"rent-vs-buy-calculator"},"compound-interest":{"*":"compound-interest-calculator"},"returns":{"*":"cagr-calculator"},"inflation":{"*":"inflation-calculator"},"retirement":{"*":"retirement-calculator"},"savings-goal":{"*":"savings-goal-calculator"},"emergency-fund":{"*":"emergency-fund-calculator"},"life-insurance":{"*":"life-insurance-calculator"},"net-worth":{"*":"net-worth-calculator"},"income-tax":{"*":"income-tax-calculator-india","INR":"income-tax-calculator-india","USD":"income-tax-calculator-us"},"take-home-pay":{"*":"take-home-salary-calculator","INR":"take-home-salary-calculator","USD":"paycheck-calculator"},"budget":{"*":"budget-calculator"},"gst":{"*":"gst-calculator"},"currency":{"*":"currency-converter-with-fees"},"split-bill":{"*":"tip-calculator"}}}</script>
+<script src="../calcs.js"></script>
+<script>{
+const $ = i => document.getElementById(i), KEY = 'money-calcs-1', SYM = { INR: '₹', USD: '$', EUR: '€', GBP: '£' };
+const COL = ['var(--c1)', 'var(--hot)', 'var(--c3)', 'var(--c4)'];
+// Set only on the built website, where every calculator has its own address
+const P = self.PAGE;
+let S = { cur: 'USD', v: {} }, now = null, copy = '', force = P?.force ? P.cur : null;
+const cur = () => now?.only || force || S.cur;
+const loc = () => cur() === 'INR' ? 'en-IN' : 'en-US';
+const num = (v, d) => (Math.abs(v) < 10 ** -d / 2 ? 0 : v).toLocaleString(loc(), { maximumFractionDigits: d });
+const cash = (v, d) => (v < -0.5 ? '−' : '') + SYM[cur()] + Math.abs(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const time = n => { const y = Math.floor(n / 12), m = n % 12, s = (k, w) => k + ' ' + w + (k === 1 ? '' : 's'); return y ? s(y, 'year') + (m ? ' ' + s(m, 'month') : '') : s(m, 'month'); };
+const show = (v, t = 'm') => t === 'm' ? cash(v, 0) : t === 'c' ? cash(v, 2) : t === 'p' ? num(v, 2) + '%' : t === 'mo' ? time(v) : t === 'n' ? num(v, 2) : v;
+const read = s => /^-?[\d.]+$/.test(s = String(s).replace(/[,\s]/g, '')) ? Number(s) : NaN;
+const pretty = s => { const n = read(s); return Number.isNaN(n) ? s : n.toLocaleString(loc(), { maximumFractionDigits: 8 }); };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} window.claude?.hot?.snapshot?.(() => S); };
+const slot = () => cur() + ':' + (P?.preset ? P.slug : now.id);
+const mine = () => S.v[slot()] ||= {};
+const start = f => String(P?.preset?.[f[0]] ?? (cur() === 'INR' ? f[3] : f[4]));
+
+const L = Calcs.list, all = P ? P.root : '#home', href = c => { if (!P) return '#' + c.id; const l = P.links[c.id]; return P.root + (l[cur()] || l['*']) + '/'; }, link = c => `<a href="${href(c)}">`;
+const home = () => {
+  const q = $('q').value.trim().toLowerCase(), hit = L.filter(c => (c.name + ' ' + c.ask + ' ' + c.group + ' ' + c.id + ' ' + (c.also || '')).toLowerCase().includes(q));
+  $('groups').innerHTML = [...new Set(hit.map(c => c.group))].map(g => `<section><h2>${g}</h2>${hit.filter(c => c.group === g).map(c => `${link(c)}<b>${c.name}</b><span>${c.ask}</span></a>`).join('')}</section>`).join('');
+  $('pop').innerHTML = ['sip', 'loan', 'income-tax', 'mortgage', 'compound-interest'].map(i => L.find(c => c.id === i)).map(c => link(c) + c.name.replace(/ \(.*/, '') + '</a>').join('');
+  $('none').hidden = hit.length > 0;
+};
+const form = () => {
+  const v = mine();
+  $('form').innerHTML = Calcs.fields(now, cur()).map(f => {
+    const [id, lab, t] = f, val = v[id] ?? start(f), a = `id="f-${id}" data-f="${id}"`;
+    if (Array.isArray(t)) return `<label for="f-${id}">${lab}<select ${a}>${t.map(o => `<option value="${o[0]}"${o[0] === val ? ' selected' : ''}>${o[1]}</option>`).join('')}</select></label>`;
+    return `<label for="f-${id}">${lab}<span class="box">${t === 'm' ? `<i>${SYM[cur()]}</i>` : ''}<input ${a} inputmode="decimal" aria-describedby="e-${id}">${t === 'p' ? '<i>%</i>' : t === 'y' ? '<i>years</i>' : ''}</span><span class="err" id="e-${id}"></span></label>`;
+  }).join('') + '<div class="acts"><button type="button" id="reset">Reset</button><button type="button" id="copy">Copy answer</button>' + (P ? '<button type="button" id="share">Copy link</button>' : '') + '</div><p class="dim">These start as example numbers. Type your own.</p>';
+  Calcs.fields(now, cur()).forEach(f => { if (!Array.isArray(f[2])) $('f-' + f[0]).value = pretty(v[f[0]] ?? start(f)); });
+};
+const key = names => `<div class="key">${names.map((n, i) => `<span><i style="background:${COL[i]}"></i>${n}</span>`).join('')}</div>`;
+const run = () => {
+  const o = {}; let ok = true;
+  for (const [id, , t, , , lo = 0, hi = 1e13] of Calcs.fields(now, cur())) {
+    const e = $('f-' + id);
+    if (Array.isArray(t)) { o[id] = /^\d+$/.test(e.value) ? +e.value : e.value; continue; }
+    const n = read(e.value), bad = !(n >= lo && n <= hi);
+    $('e-' + id).textContent = bad ? (hi < 1e13 ? `Type a number from ${lo} to ${hi}` : lo ? 'Type a number above 0' : 'Type a number, 0 or more') : '';
+    e.setAttribute('aria-invalid', bad); o[id] = n; if (bad) ok = false;
+  }
+  const r = ok ? now.run(o, cur()) : { bad: 'Fix the marked box to see the answer.' };
+  $('copy').disabled = !!r.bad; $('yrs').innerHTML = '';
+  if (r.bad) { $('out').innerHTML = `<h2>${r.bad}</h2>`; return; }
+  const ps = (r.parts || []).map((p, i) => [...p, COL[i]]).filter(p => p[1] > 0), sum = ps.reduce((s, p) => s + p[1], 0), top = Math.max(1e-9, ...(r.bars || []).map(b => b[1])), pd = r.big[2] === 'c' ? 'c' : 'm';
+  $('out').innerHTML = `<div class="big"><span>${r.big[0]}</span><b>${show(r.big[1], r.big[2])}</b></div>`
+    + (sum ? `<div><div class="bar" aria-hidden="true">${ps.map(p => `<i style="flex:${p[1] / sum} 0 0;background:${p[2]}"></i>`).join('')}</div><div class="key">${ps.map(p => `<span><i style="background:${p[2]}"></i>${p[0]} ${show(p[1], pd)}</span>`).join('')}</div></div>` : '')
+    + (r.bars ? `<div><b>${r.barsName}</b>${r.bars.map((b, i) => `<div class="hb"><span>${b[0]}</span><i style="width:${b[1] / top * 100}%;background:${COL[i]}"></i></div>`).join('')}</div>` : '')
+    + `<dl>${r.rows.map(x => `<div><dt>${x[0]}</dt><dd>${show(x[1], x[2])}</dd></div>`).join('')}</dl>` + (r.note ? `<p class="dim">${r.note}</p>` : '');
+  copy = [now.name, ...[r.big, ...r.rows].map(x => x[0] + ': ' + show(x[1], x[2]))].join('\n');
+  const y = r.years;
+  if (y && y.rows.length > 1) {
+    const max = Math.max(1e-9, ...y.rows.map(x => y.stack ? x[1] + x[2] : Math.max(...x.slice(1, y.side ? 3 : 2)))), n = y.stack || y.side ? 2 : 1;
+    $('yrs').innerHTML = `<h2>Year by year</h2><div class="cols" aria-hidden="true">${y.rows.map(x => `<div class="${y.side ? 'side' : ''}" title="Year ${x[0]}: ${y.names.map((a, i) => a + ' ' + show(x[i + 1])).join(', ')}">${x.slice(1, n + 1).map((v, i) => `<i style="height:${Math.max(0, v) / max * 100}%;background:${COL[i]}"></i>`).join('')}</div>`).join('')}</div><div class="ax"><span>Year 1</span><span>Year ${y.rows.at(-1)[0]}</span></div>${key(y.names.slice(0, n))}<div class="scroll"><table><thead><tr><th>Year</th>${y.names.map(a => `<th>${a}</th>`).join('')}${y.stack ? '<th>Total</th>' : ''}</tr></thead><tbody>${y.rows.map(x => `<tr><td>${x[0]}</td>${x.slice(1).map(v => `<td>${show(v)}</td>`).join('')}${y.stack ? `<td>${show(x[1] + x[2])}</td>` : ''}</tr>`).join('')}</tbody></table></div>`;
+  }
+};
+const route = e => {
+  now = L.find(c => c.id === (P ? P.id : location.hash.slice(1))) || null;
+  $('hero').hidden = $('home').hidden = !!now; $('top').hidden = $('page').hidden = !now;
+  $('cur').value = cur(); $('cur').disabled = !!now?.only;
+  if (!P) document.title = now ? now.name + ' calculator' : 'Money calculators';
+  if (now) {
+    if (!P) { $('ask').textContent = now.ask; $('how').textContent = now.how; } form(); run();
+    $('more').innerHTML = L.filter(c => c.group === now.group && c !== now).map(c => link(c) + c.name + '</a>').join('') + `<a href="${all}">All calculators</a>`;
+  } else home();
+  if (e) { scrollTo(0, 0); if (now) $('ask').focus({ preventScroll: true }); }
+};
+$('form').addEventListener('submit', e => e.preventDefault());
+$('form').addEventListener('input', e => { const f = e.target.dataset.f; if (f) { mine()[f] = e.target.value; save(); run(); } });
+$('form').addEventListener('focusout', e => { if (e.target.matches('input')) e.target.value = pretty(e.target.value); });
+$('form').addEventListener('click', async e => {
+  if (e.target.id === 'reset') { delete S.v[slot()]; save(); form(); run(); $('reset').focus(); }
+  if (e.target.id === 'copy' || e.target.id === 'share') { const b = e.target, was = b.textContent, u = P && new URL(location.pathname, location.href); if (u) { u.searchParams.set('cur', cur()); for (const f of Calcs.fields(now, cur())) u.searchParams.set(f[0], String($('f-' + f[0]).value).replace(/,/g, '')); }
+    try { await navigator.clipboard.writeText(b.id === 'share' ? u.href : copy); b.textContent = 'Copied'; } catch { b.textContent = 'Could not copy'; } setTimeout(() => b.textContent = was, 1500); }
+});
+$('q').addEventListener('input', home);
+$('cur').addEventListener('change', e => { force = null; S.cur = e.target.value; save(); if (now) { form(); run(); } else home(); });
+if (!P) addEventListener('hashchange', route);
+
+// Picture: coin stacks
+$('pic').innerHTML = [2, 3, 5, 8, 12].map((n, i) => {
+  const x = 12 + i * 110, hot = i === 4, a = hot ? '#e0115f' : '#f4f6fd', b = hot ? '#a30a43' : '#b4c1e4', c = hot ? '#ff86ae' : '#dbe2f5';
+  let s = ''; for (let k = 0; k < n; k++) { const y = 250 - k * 16; s += `<path d="M${x} ${y - 14}v13a44 11 0 0 0 88 0v-13z" fill="${a}"/><path d="M${x + 58} ${y + 9}a44 11 0 0 0 30-10v-13h-30z" fill="${b}"/><ellipse cx="${x + 44}" cy="${y - 14}" rx="44" ry="11" fill="${c}" stroke="${b}"/>`; }
+  const t = 250 - (n - 1) * 16 - 14; s += `<ellipse cx="${x + 44}" cy="${t}" rx="30" ry="6.5" fill="none" stroke="${b}" stroke-width="2"/>`;
+  if (hot) s += `<path d="M${x + 44} ${t}q-3-20 2-34" stroke="#7be0a4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${x + 45} ${t - 22}q-34 2-36-24q32-3 36 24z" fill="#7be0a4"/><path d="M${x + 46} ${t - 30}q2-26 34-24q0 26-34 24z" fill="#4dc583"/>`;
+  return s;
+}).join('');
+
+const boot = d => {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.v) S = s; else if (P?.cur) S.cur = P.cur; else if (/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) S.cur = 'INR'; } catch {}
+  if (d?.v) S = d; if (!SYM[S.cur]) S.cur = 'USD';
+  const q = P?.id ? new URLSearchParams(location.search) : null;
+  if (q?.has('cur') && SYM[q.get('cur')]) {
+    force = q.get('cur'); now = L.find(c => c.id === P.id);
+    const v = S.v[slot()] = {};
+    for (const f of Calcs.fields(now, cur())) { const x = q.get(f[0]); if (x !== null && (Array.isArray(f[2]) ? f[2].some(o => o[0] === x) : !Number.isNaN(read(x)))) v[f[0]] = x; }
+  }
+  route();
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot();
+}</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mayankagrawal.in/money-calculators/sitemap.xml
